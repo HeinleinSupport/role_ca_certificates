@@ -25,6 +25,9 @@ galaxy_info:
     - name: Windows
       versions:
         - all
+    - name: AltSpServer
+      versions:
+      - 10
 
   galaxy_tags:
     - ca
