@@ -8,8 +8,8 @@
         - '{{ distribution }}-{{ distribution_version }}.yml'
         - '{{ distribution }}-{{ distribution_major_version }}.yml'
         - '{{ distribution }}.yml'
-        - '{{ ansible_os_family }}.yml'
-        - '{{ ansible_system }}.yml'
+        - '{{ ansible_facts["os_family"] }}.yml'
+        - '{{ ansible_facts["system"] }}.yml'
         - 'defaults.yml'
       paths:
         - 'vars'
@@ -30,8 +30,8 @@
         - '{{ distribution }}-{{ distribution_version }}.yml'
         - '{{ distribution }}-{{ distribution_major_version }}.yml'
         - '{{ distribution }}.yml'
-        - '{{ ansible_os_family }}.yml'
-        - '{{ ansible_system }}.yml'
+        - '{{ ansible_facts["os_family"] }}.yml'
+        - '{{ ansible_facts["system"] }}.yml'
         - 'defaults.yml'
       paths:
         - 'distribution'
