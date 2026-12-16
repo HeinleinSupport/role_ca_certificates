@@ -1,4 +1,4 @@
-# Ansible Role: ca-certificates
+# Ansible Role: role_ca_certificates
 
 ## Description
 
@@ -7,7 +7,7 @@ Ansible role originated from arillso.ca_certificates to manage CA certificates i
 ## Installation
 
 ```bash
-git clone https://github.com/alexkross/ansible.ca-certificates.git alexkross.ca-certificates
+git clone https://github.com/HeinleinSupport/role_ca_certificates.git
 ```
 
 ## Requirements
@@ -69,7 +69,7 @@ None
     run_once: true
     ignore_errors: true
   roles:
-  - role: alexkross.ca-certificates
+  - role: role_ca_certificates
     vars:
       ca_name_mark: _root_ # should include serial
       files: '{{ lookup("fileglob", "*.pem").split(",") | map("basename") | list }}'
@@ -79,6 +79,7 @@ None
 
 ## Author
 
+- [Robert Sander](r.sander@heinlein-support.de)
 - [Simon Bärlocher](https://sbaerlocher.ch)
 - [Alexander Kross](mailto:Alexander.Kross@gmail.com)
 
@@ -90,3 +91,4 @@ This project is under the MIT License. See the [LICENSE](https://sbaerlo.ch/lice
 
 (c) 2020, Arillso
 (c) 2021, AlexKross
+(c) 2026, Heinlein Consulting GmbH

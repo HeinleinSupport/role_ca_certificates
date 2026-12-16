@@ -30,4 +30,4 @@
           -----END CERTIFICATE-----
 
   roles:
-    - role: alexkross.ca-certificates
+    - role: role_ca_certificates

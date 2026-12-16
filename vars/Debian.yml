@@ -1,5 +1,5 @@
 ---
-# vars file for alexkross.ca-certificates
+# vars file for role_ca_certificates
 
 #
 # Defaults for Debian-based Linux systems

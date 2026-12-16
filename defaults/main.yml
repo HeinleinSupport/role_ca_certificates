@@ -1,5 +1,5 @@
 ---
-# defaults file for alexkross.ca-certificates
+# defaults file for role_ca_certificates
 
 # Location where the certificates are stored under windows before
 # they are imported into the certificate memory of Windows.

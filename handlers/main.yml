@@ -1,5 +1,5 @@
 ---
-# handlers file for alexkross.ca-certificates
+# handlers file for role_ca_certificates
 
 
 - name: Update CA trust

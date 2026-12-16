@@ -1,5 +1,5 @@
 ---
-# tasks file for alexkross.ca-certificates
+# tasks file for role_ca_certificates
 
 - name: 'linux : Install CA certificates packages'
   package:
