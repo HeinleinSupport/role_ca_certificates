@@ -1,5 +1,5 @@
 ---
-# tasks file for arillso.ca-certificates
+# tasks file for alexkross.ca-certificates
 
 - name: add OS specific variables
   include_vars: '{{ loop_vars }}'
@@ -20,8 +20,7 @@
     distribution_version: '{{ ansible_facts["distribution_version"] }}'
     distribution_major_version: '{{ ansible_facts["distribution_major_version"] }}'
   tags:
-    - configuration
-    - packages
+    - detection
 
 - name: include distribution tasks
   include_tasks: '{{ loop_distribution }}'

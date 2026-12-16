@@ -1,5 +1,5 @@
 ---
-# tasks file for arillso.ca-certificates
+# tasks file for alexkross.ca-certificates
 
 - name: 'windows : include tasks to install custom CA certificates'
   include_tasks: Windows/certificate.yml
@@ -7,3 +7,5 @@
     - '{{ ca_certificates_files }}'
   loop_control:
     loop_var: ca_certificates_loop_install_item
+  tags:
+    - configuration
