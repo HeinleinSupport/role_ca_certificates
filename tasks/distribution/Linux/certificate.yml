@@ -1,45 +1,45 @@
 ---
 # tasks file for role_ca_certificates
 
-- name: 'linux : Fail on invalid certificate definition'
-  fail:
+- name: 'Linux : Fail on invalid certificate definition'
+  ansible.builtin.fail:
     msg: "Certificate definition must contain key 'name'."
   when: ("name" not in install_item.keys())
   vars:
     install_item: '{{ ca_certificates_loop_install_item }}'
 
-- name: 'linux : {{ install_item.name }} - Copy certificate file'
-  copy:
+- name: 'Linux : Copy certificate file {{ install_item.name }}'
+  ansible.builtin.copy:
     src: '{{ install_item.file }}'
     dest: '{{ ca_certificates_path }}/{{ install_item.name }}.crt'
     owner: root
     group: root
-    mode: 0644
+    mode: "0644"
     validate: openssl x509 -inform PEM -in %s -noout
   when: ("file" in install_item.keys())
   notify: Update CA trust
   vars:
     install_item: '{{ ca_certificates_loop_install_item }}'
 
-- name: 'linux : {{ install_item.name }} - Copy certificate content'
-  copy:
+- name: 'Linux : Copy certificate content {{ install_item.name }}'
+  ansible.builtin.copy:
     content: '{{ install_item.content }}'
     dest: '{{ ca_certificates_path }}/{{ install_item.name }}.crt'
     owner: root
     group: root
-    mode: 0644
+    mode: "0644"
   when: ("content" in install_item.keys())
   notify: Update CA trust
   vars:
     install_item: '{{ ca_certificates_loop_install_item }}'
 
-- name: 'linux : {{ install_item.name }} - Download certificate file'
-  get_url:
+- name: 'Linux : Download certificate file {{ install_item.name }}'
+  ansible.builtin.get_url:
     url: '{{ install_item.url }}'
     dest: '{{ ca_certificates_path }}/{{ install_item.name }}.crt'
     owner: root
     group: root
-    mode: 0644
+    mode: "0644"
   when: ("url" in install_item.keys())
   notify: Update CA trust
   register: ca_certificates_register_download

@@ -2,11 +2,16 @@
 # tasks file for role_ca_certificates
 
 - name: "Detect proper OS name in ansible"
-  debug:
-    msg: "distribution = {{ distribution | default('undefined') }}, distribution_version = {{ distribution_version | default('undefined') }}, distribution_major_version = {{ distribution_major_version | default('undefined') }}, ansible_os_family = {{ ansible_os_family }}, ansible_system = {{ ansible_system | default('undefined') }}"
+  ansible.builtin.debug:
+    msg: |
+      distribution = {{ distribution | default('undefined') }},
+      distribution_version = {{ distribution_version | default('undefined') }},
+      distribution_major_version = {{ distribution_major_version | default('undefined') }},
+      ansible_os_family = {{ ansible_os_family }},
+      ansible_system = {{ ansible_system | default('undefined') }}
 
-- name: add OS specific variables
-  include_vars: '{{ loop_vars }}'
+- name: Add OS specific variables
+  ansible.builtin.include_vars: '{{ loop_vars }}'
   with_first_found:
     - files:
         - '{{ distribution }}-{{ distribution_version }}.yml'
@@ -26,8 +31,8 @@
   tags:
     - detection
 
-- name: include distribution tasks
-  include_tasks: '{{ loop_distribution }}'
+- name: Include distribution tasks
+  ansible.builtin.include_tasks: '{{ loop_distribution }}'
   with_first_found:
     - files:
         - '{{ distribution }}-{{ distribution_version }}.yml'

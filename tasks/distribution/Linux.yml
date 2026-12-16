@@ -1,16 +1,16 @@
 ---
 # tasks file for role_ca_certificates
 
-- name: 'linux : Install CA certificates packages'
-  package:
+- name: 'Linux : Install CA certificates packages'
+  ansible.builtin.package:
     name: '{{ item }}'
     state: present
   with_items: '{{ ca_certificates_packages }}'
   tags:
     - packages
 
-- name: 'linux : include tasks to install custom CA certificates'
-  include_tasks: Linux/certificate.yml
+- name: 'Linux : include tasks to install custom CA certificates'
+  ansible.builtin.include_tasks: Linux/certificate.yml
   with_items:
     - '{{ ca_certificates_files }}'
   loop_control:
@@ -19,4 +19,4 @@
     - configuration
 
 - name: Trigger handler
-  meta: flush_handlers
+  ansible.builtin.meta: flush_handlers

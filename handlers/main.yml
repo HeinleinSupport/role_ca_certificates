@@ -2,5 +2,5 @@
 # handlers file for role_ca_certificates
 
 
-- name: Update CA trust
-  command: '{{ ca_certificates_handler }}'
+- name: Update CA trust # noqa: no-changed-when
+  ansible.builtin.command: '{{ ca_certificates_handler }}'
