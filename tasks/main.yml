@@ -1,6 +1,10 @@
 ---
 # tasks file for alexkross.ca-certificates
 
+- name: "Detect proper OS name in ansible"
+  debug:
+    msg: "distribution = {{ distribution | default('undefined') }}, distribution_version = {{ distribution_version | default('undefined') }}, distribution_major_version = {{ distribution_major_version | default('undefined') }}, ansible_os_family = {{ ansible_os_family }}, ansible_system = {{ ansible_system | default('undefined') }}"
+
 - name: add OS specific variables
   include_vars: '{{ loop_vars }}'
   with_first_found:
