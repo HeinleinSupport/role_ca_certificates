@@ -1,5 +1,19 @@
 ---
 # tasks file for role_ca_certificates
+- name: Gather distribution and package manager facts
+  ansible.builtin.setup:
+    gather_subset:
+      - '!all'
+      - '!min'
+      - distribution
+      - pkg_mgr
+  when: >-
+    ansible_facts.pkg_mgr is not defined or
+    ansible_facts.os_family is not defined or
+    ansible_facts.distribution is not defined or
+    ansible_facts.distribution_release is not defined or
+    ansible_facts.distribution_major_version is not defined or
+    ansible_facts.distribution_version is not defined
 
 - name: "Detect proper OS name in ansible"
   ansible.builtin.debug:
