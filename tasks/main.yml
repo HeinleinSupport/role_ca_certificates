@@ -7,13 +7,15 @@
       - '!min'
       - distribution
       - pkg_mgr
+      - system
   when: >-
     ansible_facts.pkg_mgr is not defined or
     ansible_facts.os_family is not defined or
     ansible_facts.distribution is not defined or
     ansible_facts.distribution_release is not defined or
     ansible_facts.distribution_major_version is not defined or
-    ansible_facts.distribution_version is not defined
+    ansible_facts.distribution_version is not defined or
+    ansible_facts.system
 
 - name: "Detect proper OS name in ansible"
   ansible.builtin.debug:
