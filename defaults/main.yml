@@ -7,6 +7,7 @@ ca_certificates_path: '{{ ansible_env.TMP }}'
 
 # Packages to be installed.
 ca_certificates_packages:
+  - openssl
   - ca-certificates
 
 # List of CA certificates that are to be added to the certificate
