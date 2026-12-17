@@ -18,30 +18,26 @@
 - name: "Detect proper OS name in ansible"
   ansible.builtin.debug:
     msg: |
-      distribution = {{ distribution | default('undefined') }},
-      distribution_version = {{ distribution_version | default('undefined') }},
-      distribution_major_version = {{ distribution_major_version | default('undefined') }},
-      ansible_os_family = {{ ansible_os_family }},
-      ansible_system = {{ ansible_system | default('undefined') }}
+      distribution = {{ ansible_facts.distribution | default('undefined') }},
+      distribution_version = {{ ansible_facts.distribution_version | default('undefined') }},
+      distribution_major_version = {{ ansible_facts.distribution_major_version | default('undefined') }},
+      ansible_os_family = {{ ansible_facts.os_family }},
+      ansible_system = {{ ansible_facts.system | default('undefined') }}
 
 - name: Add OS specific variables
   ansible.builtin.include_vars: '{{ loop_vars }}'
   with_first_found:
     - files:
-        - '{{ distribution }}-{{ distribution_version }}.yml'
-        - '{{ distribution }}-{{ distribution_major_version }}.yml'
-        - '{{ distribution }}.yml'
-        - '{{ ansible_facts["os_family"] }}.yml'
-        - '{{ ansible_facts["system"] }}.yml'
+        - '{{ ansible_facts.distribution }}-{{ ansible_facts.distribution_version }}.yml'
+        - '{{ ansible_facts.distribution }}-{{ ansible_facts.distribution_major_version }}.yml'
+        - '{{ ansible_facts.distribution }}.yml'
+        - '{{ ansible_facts.os_family }}.yml'
+        - '{{ ansible_facts.system }}.yml'
         - 'defaults.yml'
       paths:
         - 'vars'
   loop_control:
     loop_var: loop_vars
-  vars:
-    distribution: '{{ ansible_facts["distribution"] }}'
-    distribution_version: '{{ ansible_facts["distribution_version"] }}'
-    distribution_major_version: '{{ ansible_facts["distribution_major_version"] }}'
   tags:
     - detection
 
@@ -49,20 +45,16 @@
   ansible.builtin.include_tasks: '{{ loop_distribution }}'
   with_first_found:
     - files:
-        - '{{ distribution }}-{{ distribution_version }}.yml'
-        - '{{ distribution }}-{{ distribution_major_version }}.yml'
-        - '{{ distribution }}.yml'
-        - '{{ ansible_facts["os_family"] }}.yml'
-        - '{{ ansible_facts["system"] }}.yml'
+        - '{{ ansible_facts.distribution }}-{{ ansible_facts.distribution_version }}.yml'
+        - '{{ ansible_facts.distribution }}-{{ ansible_facts.distribution_major_version }}.yml'
+        - '{{ ansible_facts.distribution }}.yml'
+        - '{{ ansible_facts.os_family }}.yml'
+        - '{{ ansible_facts.system }}.yml'
         - 'defaults.yml'
       paths:
         - 'distribution'
   loop_control:
     loop_var: loop_distribution
-  vars:
-    distribution: '{{ ansible_facts["distribution"] }}'
-    distribution_version: '{{ ansible_facts["distribution_version"] }}'
-    distribution_major_version: '{{ ansible_facts["distribution_major_version"] }}'
   tags:
     - configuration
     - packages
