@@ -79,7 +79,7 @@ None
 
 ## Author
 
-- [Robert Sander](r.sander@heinlein-support.de)
+- [Robert Sander](mailto:r.sander@heinlein-support.de)
 - [Simon Bärlocher](https://sbaerlocher.ch)
 - [Alexander Kross](mailto:Alexander.Kross@gmail.com)
 
